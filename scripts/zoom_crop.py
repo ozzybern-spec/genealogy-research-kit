@@ -445,7 +445,7 @@ def cmd_supersede(a):
     print("superseded %d %s(s) of %s; record it again to put the tokens back in scope"
           % (len(live), kind.upper(), a.crop))
     for r in live:
-        print("  retired %s :: %s" % (r["ts"], (r.get("reading") or r.get("body", ""))[:90]))
+        print("  retired %s :: %s" % (r["when"], (r.get("reading") or r.get("body", ""))[:90]))
 
 
 def cmd_show(a):

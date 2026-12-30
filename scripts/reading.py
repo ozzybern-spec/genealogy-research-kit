@@ -193,20 +193,23 @@ def parse(j, s):
          "legacy": False, "path": p}
     if not d["exists"]:
         return d
-    for ln in io.open(p, encoding="utf-8").read().splitlines():
+    # "ts" is the line number: the ledger is append-only, so position is the true order, and
+    # a clock cannot tell apart two entries made within one second
+    for n, ln in enumerate(io.open(p, encoding="utf-8").read().splitlines()):
+        at = "%09d" % n
         m = _SUPER5.search(ln)
         if m:
             # retires every READ5 of that crop logged BEFORE this line, tokens and all;
             # escalations appended after it stand.
             c = m.group(2)
-            d["super_read5"][c] = max(m.group(1), d["super_read5"].get(c, ""))
+            d["super_read5"][c] = max(at, d["super_read5"].get(c, ""))
             continue
         m = _SUPERR.search(ln)
         if m:
             # retires every READ of that crop logged BEFORE this line; readings
             # appended after it stand.
             c = m.group(2)
-            d["super_reads"][c] = max(m.group(1), d["super_reads"].get(c, ""))
+            d["super_reads"][c] = max(at, d["super_reads"].get(c, ""))
             continue
         m = _SUPER.search(ln)
         if m:
@@ -226,7 +229,7 @@ def parse(j, s):
             continue
         m = _RD5.search(ln)
         if m:
-            d["read5"].append({"ts": m.group(1), "crop": m.group(2),
+            d["read5"].append({"ts": at, "when": m.group(1), "crop": m.group(2),
                                "cls": m.group(3) or "",
                                "tokens": [t for t in m.group(4).split(";") if t],
                                "body": m.group(5)})
@@ -240,7 +243,7 @@ def parse(j, s):
         m = _READ.search(ln)
         if m:
             d["reads"].setdefault(m.group(2), []).append(
-                {"ts": m.group(1), "what": m.group(3), "reading": m.group(4)})
+                {"ts": at, "when": m.group(1), "what": m.group(3), "reading": m.group(4)})
     # A region re-swept after a band-detection fault leaves its first MANIFEST in the
     # append-only ledger. A SUPERSEDE line retires that one, so the denominator is the
     # corrected sweep and not both sweeps at once.

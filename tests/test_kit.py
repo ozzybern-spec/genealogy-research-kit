@@ -256,6 +256,10 @@ In 1870 he moved.[^gone] See [index](https://x.org).
         r = self.run_script("zoom_crop", "supersede", *U, "--crop", "o_L03", "--reason", "the child's name was misread on the first pass here")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.run_script("coverage", *U).returncode, 1)
+        # reading the line again puts it right, however soon after
+        tsv = self.put(".work/r2.tsv", "o_L03\tchild\tdaughter Anna\n")
+        self.assertEqual(self.run_script("zoom_crop", "readmany", *U, "--file", tsv).returncode, 0)
+        self.assertEqual(self.run_script("coverage", *U).returncode, 0)
         # the other tools at least run
         self.assertEqual(self.run_script("recrop", *U, "--only", "o_L01").returncode, 0)
         self.assertEqual(self.run_script("gridsweep", "--unit", "T-1", "--frame", "1", "--act", "page", "--src", "page.jpg", "--x", 80, 500,
