@@ -1,0 +1,5 @@
+pillow>=10
+numpy>=1.24
+
+# Optional: lets the end-of-turn check spot evidence images cut from screenshots (E-3).
+# opencv-python-headless>=4.8

@@ -1,0 +1,19 @@
+# Working files
+.work/
+intake/*
+!intake/.gitkeep
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+*credentials*.json
+*token*.json
+*.pem
+*.key
+
+# Tree exports usually hold living people
+*.ged
+
+.claude/settings.local.json
+.DS_Store

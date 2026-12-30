@@ -1,0 +1,14 @@
+{
+  "home_person": "",
+  "keywords": [],
+  "intake_dir": "",
+  "people_read_scripts": ["Cyrillic"],
+  "hooks": {
+    "intake_checklist": true,
+    "keep_researching": true,
+    "output_size": true,
+    "maintenance_reminder": true,
+    "fold_check": true,
+    "screenshot_check": true
+  }
+}
