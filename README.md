@@ -159,3 +159,7 @@ To test the kit itself, run `python tests/test_kit.py`.
 - **Respect the sites you use.** Follow their terms, and don't bulk download where it isn't allowed.
 - **Protect living people.** Keep your repository private, and record only what you need.
 - **The checks are scripts that run on your machine.** Read `scripts/hooks/` before trusting this or any copy of it.
+
+## Licence
+
+[MIT](LICENSE): anyone may use, change and share this kit. Your own research stays yours.
